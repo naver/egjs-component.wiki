@@ -164,11 +164,11 @@ file.on("uploadStart", ({target})  => {
 file.on("uploadProgress", ({target, stop})  => {
 	// 파일 업로드 중	
 });
-file.on("uploadEnd", ({target})  => { // 끝이면, selected클래스 삭제
+file.on("uploadEnd", ({target})  => {
  	// 파일 업로드 완료
 	e.target.classList.remove("selected");
 });
-file.on("uploadAbort", ({target})  => { // 끝이면, selected클래스 삭제
+file.on("uploadAbort", ({target})  => {
  	// 파일 업로드 중단
 	e.target.classList.add("abort");
 });
