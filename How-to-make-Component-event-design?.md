@@ -56,3 +56,33 @@ fileUpload.on("upload", {files}  => {
 	notifier(`${getFileCount(files)} file(s) uploaded`);
 });
 ```
+
+In this way, the `change` event of the `Checkbox` and the `upload` event of the `FileUpload` are events that occur after the action (upload of the file) ends or before the action finishes (change of the checkbox) I can not tell. So, events that occur before the end of the action so that the user can distinguish between the event that occurred after the action (`upload`) and the event before the action (`change`), use ** before prefix** . 
+
+The `beforeXXX` event provided by the egjs component is an event that occurs before the action occurs, and `XXX` is an event that occurs after the action ends. For example, [`beforeFlickStart`](http://naver.github.io/egjs/latest/doc/eg.Flicking.html#event:beforeFlickStart) is an event that runs before the `flickStart` event starts. `Flick` is an event that occurs when the action [`flick`](http://naver.github.io/egjs/latest/doc/eg.Flicking.html#event:flick) is over. The general event name is easy to understand if you think it works with the `after` prefix.
+
+
+Also, `beforeXXX` and `XXX` may exist only on one side of a component, but a `beforeXXX` event should always be ready to create an `XXX` event. That is, in the `beforeXXX` event, we should stop the action with the `stop()` method.
+
+### Both events are synchronous and can be stopped with `stop()`.
+
+`beforeXXX` occurs by default before the action takes place and `XXX` occurs after the action. Let's make the example in the more precise way. `Checkbox` must determine whether to change the condition clause before the action runs. If so, you can do so by using the `stop()` method as shown below.
+
+
+```js
+const checkbox = new CheckBox("#id");
+checkbox.on("beforeChange", ({stop})  => {
+	if( !condition ){
+		stop();
+		// If you do `stop ()`, do not change `Checkbox` to [] -> [V].
+		// Since the state has not changed, the change event also does not occur.
+	}
+});
+checkbox.on("change", ({type})  => {
+	fetch("/change",{
+		body: JSON.stringify({type})
+	}).then( e => {
+		console.log("success");
+	});
+});
+```
