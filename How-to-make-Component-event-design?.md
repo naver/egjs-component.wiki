@@ -16,7 +16,7 @@ checkbox.on("change", ({type})  => {
 		console.log("success");
 	});
 });
-```
+```eg.Component
 However, if you need to handle the logic of `change` event after confirming a certain condition **before changing** from `[]` to `[V]`, you can handle it in `change` event as below.
 
 ```js
@@ -87,7 +87,7 @@ checkbox.on("change", ({type})  => {
 });
 ```
 
-The components of egjs are inherited from [`eg.Component`] (http://naver.github.io/egjs/latest/doc/eg.Component.html). The component thus created will dispatch a custom Event object as the first argument to the event listener registered when the event is fired. Custom event objects have a special `stop()` method. If you use the `stop()` method, you should make sure that the behavior inside the component does not work (`[] -> [V],` or `upload the file` ..). Therefore, if you use `stop()`, the `XXX` event does not occur.
+The components of egjs are inherited from [`eg.Component`](http://naver.github.io/egjs/latest/doc/eg.Component.html). The component thus created will dispatch a custom Event object as the first argument to the event listener registered when the event is fired. Custom event objects have a special `stop()` method. If you use the `stop()` method, you should make sure that the behavior inside the component does not work (`[] -> [V],` or `upload the file` ..). Therefore, if you use `stop()`, the `XXX` event does not occur.
 
 
 `beforeXXX` and `XXX` occur in order, and `beforeXXX` can use the `stop()` method to stop `XXX`. `XXX` can also use the `stop()` method, but it does not affect the behavior since it has already been done.
@@ -188,7 +188,7 @@ file.on("uploadEnd", ({target})  => {
  	// completed
 	e.target.classList.remove("selected");
 });
-file.on("uploadAbort", ({target})  => {\
+file.on("uploadAbort", ({target})  => {
  	// abort
 	e.target.classList.add("abort");
 });
