@@ -32,3 +32,27 @@ checkbox.on("change", ({type})  => {
 	}
 });
 ```
+
+However, since the `change` event has already been changed from `[]` to `[V]`, the logic to be passed back from `[V]` to `[]`should be added. So change the `change` event to an event that occurs **before the change** from` [] `to` [V] `. **Then the logic to return is no longer needed ** Of course, unlike the initial logic, you have to think that it has changed since it was before the state changed.
+
+
+```js
+checkbox.on("change", ({type})  => {
+	if( condition ){
+		type = type == 1 ? 2 : 1; // It has not changed yet and must be changed from 1 to 2.
+		fetch("/change",{
+			body: JSON.stringify({type})
+		}).then( e => {
+			console.log("success");
+		});
+	}
+});
+```
+Next, I created a FileUpload component. The component has a `upload` event that occurs when the file is uploaded.
+
+```js
+const fileUpload = new FileUpolad("#id");
+fileUpload.on("upload", {files}  => {
+	notifier(`${getFileCount(files)} file(s) uploaded`);
+});
+```
