@@ -1,0 +1,1 @@
+# Component event name rule
