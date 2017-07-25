@@ -16,7 +16,8 @@ checkbox.on("change", ({type})  => {
 		console.log("success");
 	});
 });
-```eg.Component
+```
+eg.Component
 However, if you need to handle the logic of `change` event after confirming a certain condition **before changing** from `[]` to `[V]`, you can handle it in `change` event as below.
 
 ```js
@@ -33,7 +34,7 @@ checkbox.on("change", ({type})  => {
 });
 ```
 
-However, since the `change` event has already been changed from `[]` to `[V]`, the logic to be passed back from `[V]` to `[]`should be added. So change the `change` event to an event that occurs **before the change** from` [] `to` [V] `. **Then the logic to return is no longer needed ** Of course, unlike the initial logic, you have to think that it has changed since it was before the state changed.
+However, since the `change` event has already been changed from `[]` to `[V]`, the logic to be passed back from `[V]` to `[]`should be added. So change the `change` event to an event that occurs **before the change** from` [] `to` [V] `. **Then the logic to return is no longer needed** Of course, unlike the initial logic, you have to think that it has changed since it was before the state changed.
 
 
 ```js
@@ -57,7 +58,7 @@ fileUpload.on("upload", {files}  => {
 });
 ```
 
-In this way, the `change` event of the `Checkbox` and the `upload` event of the `FileUpload` are events that occur after the action (upload of the file) ends or before the action finishes (change of the checkbox) I can not tell. So, events that occur before the end of the action so that the user can distinguish between the event that occurred after the action (`upload`) and the event before the action (`change`), use ** before prefix** . 
+In this way, the `change` event of the `Checkbox` and the `upload` event of the `FileUpload` are events that occur after the action (upload of the file) ends or before the action finishes (change of the checkbox) I can not tell. So, events that occur before the end of the action so that the user can distinguish between the event that occurred after the action (`upload`) and the event before the action (`change`), use **before prefix** . 
 
 The `beforeXXX` event provided by the egjs component is an event that occurs before the action occurs, and `XXX` is an event that occurs after the action ends. For example, [`beforeFlickStart`](http://naver.github.io/egjs/latest/doc/eg.Flicking.html#event:beforeFlickStart) is an event that runs before the `flickStart` event starts. `Flick` is an event that occurs when the action [`flick`](http://naver.github.io/egjs/latest/doc/eg.Flicking.html#event:flick) is over. The general event name is easy to understand if you think it works with the `after` prefix.
 
