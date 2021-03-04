@@ -1,6 +1,8 @@
 # Component Event Rule
 Component Event naming conventions were created to make components similar to components when creating components, creating components for users to use components without recharging them.The basic concept was based on the DOM events in W3C, adding the experience we built.
 
+> The `stop` method of event is not supported by default since v3. Please refer to [link](https://github.com/naver/egjs-component/wiki/Migration-guide-(from-v2-to-v3)) and use `ComponentEvent`.
+
 ## beforeXXX And XXX Event
 
 ### Separate two events.
